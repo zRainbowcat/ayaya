@@ -151,3 +151,7 @@
 /obj/structure/glowshroom/dendorite/attackby(obj/item/W, mob/user, params)
 	// Dendorite glowshrooms don't electrocute when hit
 	. = ..()
+
+/obj/structure/glowshroom/bright
+	light_outer_range = 12
+	light_inner_range = 3

@@ -138,3 +138,7 @@ GLOBAL_VAR_INIT(cmp_field, "name")
 
 /proc/cmp_num_string_asc(A, B)
 	return text2num(A) - text2num(B)
+
+// compares two distances against a single point of reference
+/proc/cmp_dist_to_atom_dsc(atom/a, atom/b, atom/reference)
+	return get_dist(b, reference) - get_dist(a, reference)

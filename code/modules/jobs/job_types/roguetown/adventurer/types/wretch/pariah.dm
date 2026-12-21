@@ -85,7 +85,7 @@
 	chant.apply_chant(H)
 	given_class_answers = list("Chant" = spellblade_chant_selected)
 
-	if(H.mind)
+	if(H.mind && H.mind.warband_ID == 0)
 		wanted_bounty = new /datum/wanted_bounty/wretch(H)
 
 /datum/class_choice/pariah_helm

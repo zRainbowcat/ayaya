@@ -29,8 +29,10 @@ import {
 } from '../drag';
 import { suspendStart } from '../events/handlers/suspense';
 import { createLogger } from '../logging';
+import { Decor } from './Decor';
 import { Layout } from './Layout';
 import { TitleBar } from './TitleBar';
+
 
 const logger = createLogger('Window');
 const DEFAULT_SIZE: [number, number] = [400, 600];
@@ -110,6 +112,9 @@ export function Window(props: Props) {
     };
   }, [isReadyToRender, width, height, scale]);
 
+  const currentTheme = theme || config.window?.theme;
+  const useTreatyDecor = currentTheme === 'treaty';
+
   // Determine when to show dimmer
   const showDimmer =
     config.user &&
@@ -141,6 +146,7 @@ export function Window(props: Props) {
         {!suspended && children}
         {showDimmer && <div className="Window__dimmer" />}
       </div>
+      {useTreatyDecor && <Decor />}
       {!chromeless && (
         <>
           <div

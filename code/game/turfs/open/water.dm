@@ -307,6 +307,12 @@
 						water_overlay.plane = GAME_PLANE_HIGHEST
 		if(temperature <= 250 && L.bodytemperature > BODYTEMP_COLD_LEVEL_ONE_MAX + 10) // TA EDIT
 			L.adjust_bodytemperature(-5) // TA EDIT
+		if(istype(L, /mob/living/carbon/human/species/human/northern/goon))
+			var/mob/living/carbon/human/species/human/northern/goon/grunt_npc = AM
+			if(istype(src, /turf/open/water/ocean) || istype(src, /turf/open/water/sewer))
+				grunt_npc.drownevent()
+				return
+			return
 		if(!istype(L, /mob/living/carbon/human/species/skeleton))
 			return
 		if(!istype(src, /turf/open/water/sewer))
@@ -456,6 +462,8 @@
 
 /turf/open/water/get_slowdown(mob/user)
 	var/returned = slowdown
+	if(!ismob(user)) // early bailout for things like spawn_objective(), otherwise we runtime like crazy
+		return max(., 0)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		var/ac = H.highest_ac_worn()
@@ -965,3 +973,33 @@
 	dir = 1
 
 #undef WATER_PULLING_STAMINA_MULTIPLIER // TA EDIT
+
+/turf/open/water/transparent/inner/swamp
+	name = "murky depths"
+	icon_state = "dirtW2" 
+	water_color = "#705a43"
+	alpha = 60
+
+// grunts will drown in ocean & sewer tiles, so they should avoid them
+/turf/open/water/ocean/can_traverse_safely(atom/movable/traveler)
+	if(istype(traveler, /mob/living/carbon/human/species/human/northern/goon))
+		return FALSE
+	return TRUE
+
+/turf/open/water/sewer/can_traverse_safely(atom/movable/traveler)
+	if(istype(traveler, /mob/living/carbon/human/species/human/northern/goon))
+		return FALSE
+	return TRUE
+
+// fake ocean tiles used in Warcamps for the sake of grunts not killing themselves in their own home
+/turf/open/water/fakeocean
+	name = "salt water"
+	desc = "The waves lap at the coast, hungry to swallow the land. Doesn't look too deep."
+	icon_state = "ash"
+	icon = 'icons/turf/roguefloor.dmi'
+	water_level = 2
+	water_color = "#3e7459"
+	slowdown = 4
+	swim_skill = TRUE
+	wash_in = TRUE
+	water_reagent = /datum/reagent/water/salty

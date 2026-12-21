@@ -618,6 +618,8 @@
 /turf/open/floor/rogue/dirt/get_slowdown(mob/user)
 	. = ..()
 	var/negate_slowdown = FALSE // TA EDIT
+	if(!ismob(user)) // early bailout for things like spawn_objective(), otherwise we runtime like crazy
+		return max(., 0)
 	for(var/obj/item/stick in user.held_items) // TA EDIT
 		if(stick.walking_stick && !stick.wielded && !user.cmode) // TA EDIT
 			negate_slowdown = TRUE // TA EDIT

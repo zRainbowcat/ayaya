@@ -211,7 +211,10 @@
 		if(get_dir(loc, target) in baddirs)
 			return 0
 	else if(get_dir(loc, target) == dir)
-		return 0
+		if(istype(mover, /mob/living/carbon/human/species/human/northern/goon))
+			return TRUE // railing climbing is broken atm and i can't wrap my head around it, so this is here as a temporary fix to stop Grunts from getting stuck like Roombas	
+		else
+			return FALSE
 	return 1
 
 /obj/structure/fluff/railing/CanAStarPass(ID, to_dir, caller)
@@ -250,6 +253,9 @@
 		var/mob/living/M = leaving
 		if(!(M.mobility_flags & MOBILITY_STAND))
 			return
+
+	if(istype(leaving, /mob/living/carbon/human/species/human/northern/goon))
+		return
 
 	leaving.Bump(src)
 	return COMPONENT_ATOM_BLOCK_EXIT
@@ -1411,6 +1417,9 @@
 
 /obj/structure/fluff/statue/CanPass(atom/movable/mover, turf/target)
 	if(get_dir(loc, mover) == dir)
+		if(istype(mover, /mob/living/carbon/human/species/human/northern/goon))
+			playsound(src, climb_sound, 100)
+			return TRUE
 		return 0
 	return !density
 
@@ -1422,6 +1431,9 @@
 /obj/structure/fluff/statue/proc/on_exit(datum/source, atom/movable/leaving, atom/new_location)
 	SIGNAL_HANDLER
 	if(get_dir(leaving.loc, new_location) == dir)
+		if(istype(leaving, /mob/living/carbon/human/species/human/northern/goon))
+			playsound(src, climb_sound, 100)
+			return	
 		leaving.Bump(src)
 		return COMPONENT_ATOM_BLOCK_EXIT
 
@@ -1788,6 +1800,9 @@ GLOBAL_LIST_INIT(offering_treasure_types, list(
 	if(istype(mover, /mob/camera))
 		return TRUE
 	if(get_dir(loc, mover) == dir)
+		if(istype(mover, /mob/living/carbon/human/species/human/northern/goon))
+			playsound(src, climb_sound, 100)
+			return TRUE	
 		return FALSE
 	return !density
 
@@ -1798,6 +1813,9 @@ GLOBAL_LIST_INIT(offering_treasure_types, list(
 
 /obj/structure/fluff/psycross/proc/on_exit(datum/source, atom/movable/leaving, atom/new_location)
 	SIGNAL_HANDLER
+	if(istype(leaving, /mob/living/carbon/human/species/human/northern/goon))
+		playsound(src, climb_sound, 100)
+		return
 	if(get_dir(leaving.loc, new_location) == dir)
 		leaving.Bump(src)
 		return COMPONENT_ATOM_BLOCK_EXIT

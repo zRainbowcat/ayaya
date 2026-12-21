@@ -69,6 +69,12 @@
 	job_bitflag = BITFLAG_HOLY_WARRIOR	//Counts as church.
 	allowed_patrons = list(/datum/patron/old_god)
 
+/datum/outfit/job/roguetown/puritan/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(!visualsOnly)
+		link_treaty_faction(H)
+
+
 //// The Inquisitor. Jack of all trades, master of none. Respectable assortment of skills, stats, and equipment; good at both subterfuge and combat. Functions very well on their own, and even better with a full sect.
 
 /datum/advclass/inquisitor/inspector
@@ -91,6 +97,7 @@
 		TRAIT_PERFECT_TRACKER,
 		TRAIT_PURITAN,
 		TRAIT_ARTILLERY_EXPERT,
+		TRAIT_LAWEXPERT,
 		)
 	subclass_stats = list(
 		STATKEY_CON = 1,

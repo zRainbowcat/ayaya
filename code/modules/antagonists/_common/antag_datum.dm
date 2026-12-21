@@ -41,6 +41,9 @@ GLOBAL_LIST_EMPTY(antagonists)
 	var/storyteller_blacklisted = FALSE
 	var/override_candidatereq = FALSE
 
+	// identifier for warband characters while they're in the pre-game lobby
+	var/unique_number = 0
+
 /datum/antagonist/New()
 	GLOB.antagonists += src
 	typecache_datum_blacklist = typecacheof(typecache_datum_blacklist)

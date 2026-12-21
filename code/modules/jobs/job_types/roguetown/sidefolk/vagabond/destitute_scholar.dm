@@ -5,7 +5,7 @@
 
 	outfit = /datum/outfit/job/roguetown/vagabond/scholar
 	category_tags = list(CTAG_VAGABOND)
-	traits_applied = list(TRAIT_CICERONE, TRAIT_SEEDKNOW, TRAIT_ALCHEMY_EXPERT)
+	traits_applied = list(TRAIT_CICERONE, TRAIT_SEEDKNOW, TRAIT_ALCHEMY_EXPERT, TRAIT_LAWEXPERT)
 	subclass_skills = list(
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/crafting = SKILL_LEVEL_NOVICE,

@@ -22,6 +22,9 @@
 #define ROLE_HAG				"Hag"
 #define ROLE_ASCENDANT			"Ascendant"
 #define ROLE_WRETCH				"Wretch"
+#define ROLE_WARLORD			"Warlord"
+#define ROLE_WARLORD_LIEUTENANT "Warlord's Lieutenant"
+#define ROLE_WARLORD_GRUNT		"Grunt"
 #define ROLE_UNBOUND_DEATHKNIGHT "Unbound Death Knight"
 #define ROLE_DARK_ITINERANT "Dark Itinerant"
 #define ROLE_CULT			"Cult of Ascension" // TA EDIT START
@@ -81,6 +84,7 @@ GLOBAL_LIST_INIT(special_roles_rogue, list(
 	ROLE_HAG = /datum/antagonist/hag,
 	ROLE_CULT = /datum/antagonist/zizocultist,
 	ROLE_RENEGADE = /datum/antagonist/renegade, // TA EDIT
+	ROLE_WARLORD = /datum/antagonist/warlord
 ))
 
 //ADD BACK DARK ELF AND MANIAC TO THE LIST IF THEY ARE EVER REENABLED

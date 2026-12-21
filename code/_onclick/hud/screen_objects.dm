@@ -634,8 +634,16 @@
 		M.playsound_local(M, 'sound/misc/click.ogg', 100)
 
 	var/_y = text2num(params2list(params)["icon-y"])
+	var/list/modifiers = params2list(params)
 
 	if(_y<=9)
+		if(modifiers["middle"])
+			if(ismob(usr))
+				var/mob/M = usr
+				// middle clicking the Special Intent button w/Grunt Order active allows for a special order to be sent
+				if(M.ranged_ability && istype(M.ranged_ability, /obj/effect/proc_holder/spell/invoked/grunt_order))
+					M.ranged_ability.InterceptClickOn(M, params, src)
+					return
 		usr.mmb_intent_change(QINTENT_SPECIAL)
 
 	else if(_y>=9 && _y<=16)
@@ -714,6 +722,9 @@
 			L.playsound_local(L, 'sound/misc/click.ogg', 100)
 			L.submit()
 		else if(modifiers["middle"])
+			if(L.ranged_ability && istype(L.ranged_ability, /obj/effect/proc_holder/spell/invoked/grunt_order))
+				L.ranged_ability.InterceptClickOn(L, params, src)
+				return 
 			if(L.mob_timers["complybutton"]) // I am fed up with trying to triage issues that new middle click code has. Here, have hacky workaround. - Zoktiik
 				if(world.time < (L.mob_timers["complybutton"] + 0.5 SECONDS))
 					return
@@ -762,6 +773,12 @@
 
 /atom/movable/screen/rogmove/Click(location, control, params)
 	var/mob/M = usr
+	var/list/modifiers = params2list(params)
+	if(isliving(M))
+		if(modifiers["middle"])
+			if(M.ranged_ability && istype(M.ranged_ability, /obj/effect/proc_holder/spell/invoked/grunt_order))
+				M.ranged_ability.InterceptClickOn(M, params, src)
+				return
 	toggle(M)
 
 /atom/movable/screen/rogmove/proc/toggle(mob/user)
@@ -1976,6 +1993,10 @@
 				to_chat(M, "<span class='info'>* --- *</span>")
 				to_chat(M, "<span class='info'>[name]: [desc]</span>")
 				to_chat(M, "<span class='info'>* --- *</span>")
+		if(modifiers["middle"])
+			if(M.ranged_ability && istype(M.ranged_ability, /obj/effect/proc_holder/spell/invoked/grunt_order))
+				M.ranged_ability.InterceptClickOn(M, params, src)
+				return
 
 /atom/movable/screen/rmbintent/proc/collapse_intents()
 	if(!showing)

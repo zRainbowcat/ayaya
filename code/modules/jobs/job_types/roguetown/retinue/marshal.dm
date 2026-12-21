@@ -67,7 +67,7 @@
 	outfit = /datum/outfit/job/roguetown/marshal/classic
 
 	category_tags = list(CTAG_MARSHAL) //11 statweight, the better sergeant
-	traits_applied = list(TRAIT_MEDIUMARMOR)
+	traits_applied = list(TRAIT_MEDIUMARMOR, TRAIT_LAWEXPERT)
 	subclass_stats = list(
 		STATKEY_STR = 2,
 		STATKEY_PER = 2,
@@ -151,6 +151,8 @@
 	subclass_virtues = list(
 		/datum/virtue/utility/riding
 	)
+
+	age_mod = /datum/class_age_mod/marshal_kcommander
 
 /datum/outfit/job/roguetown/marshal/kcommander/pre_equip(mob/living/carbon/human/H)
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/scale/marshal

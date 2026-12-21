@@ -52,6 +52,8 @@
 		if(lich_antag && user.real_name)
 			faction += FACTION_UNDEAD
 			faction += "[user.real_name]_faction"
+		if(user.mind.warband_ID != 0)
+			faction |= list("warband_[user.mind.warband_ID]")
 
 /mob/living/simple_animal/hostile/rogue/skeleton/axe
 	name = "Skeleton"

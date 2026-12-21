@@ -403,3 +403,8 @@
 	contains = list(/obj/item/rogueweapon/pick/steel)
 	// i forgot why we decided no steel pick in the public face but we did. i think this was when it was way easier to game gems...? idfk im keeping it.
 	not_in_public = TRUE
+
+/datum/supply_pack/rogue/tools/tallowkit
+	name = "Courier's Tallow Kit"
+	cost = 60
+	contains = list(/obj/item/inqarticles/tallowpot, /obj/item/reagent_containers/food/snacks/tallow/red,)

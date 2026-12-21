@@ -4,7 +4,7 @@
 	allowed_sexes = list(MALE, FEMALE)
 	forbidden_races = list(RACES_CONSTRUCT RACES_DESPISED)
 	outfit = /datum/outfit/job/roguetown/adventurer/noble
-	traits_applied = list(TRAIT_NOBLE, TRAIT_NUTCRACKER)
+	traits_applied = list(TRAIT_NOBLE, TRAIT_NUTCRACKER, TRAIT_LAWEXPERT)
 	noble_rank = NOBLE_RANK_GENTRY
 	class_select_category = CLASS_CAT_NOBLE
 	category_tags = list(CTAG_ADVENTURER, CTAG_COURTAGENT, CTAG_LICKER_WRETCH)

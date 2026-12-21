@@ -80,6 +80,8 @@
 	var/show_xp = _show_xp
 	if(!(L.client?.prefs.combat_toggles & XP_TEXT))
 		show_xp = FALSE
+	if(HAS_TRAIT(mind.current, TRAIT_NO_XP))
+		return // prevents Warband characters from leveling skills
 	if((L.get_skill_level(skill) < SKILL_LEVEL_APPRENTICE) && (!is_considered_sleeping()|| HAS_TRAIT(mind.current, TRAIT_VAMP_DREAMS)))
 		// Check skill cap even below apprentice (e.g. alchemy with max_untraited_level = SKILL_LEVEL_NONE)
 		var/datum/skill/pre_skillref = GetSkillRef(skill)
@@ -334,6 +336,8 @@
 	record_round_statistic(STATS_SKILLS_DREAMED)
 
 /datum/sleep_adv/proc/grant_inspiration_xp(skill_amt)
+	if(HAS_TRAIT(mind.current, TRAIT_NO_XP))
+		return
 	var/list/viable_skills = list()
 	var/list/inspired_skill_names = list()
 	for(var/skill_type in SSskills.all_skills)

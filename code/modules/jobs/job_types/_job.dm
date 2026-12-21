@@ -583,6 +583,8 @@
 	if(H?.mind && (H.mind.special_items["Fabric Patch (Repair kit)"] || H.mind.special_items["Metal Scrap (Repair kit)"]))
 		set_readyup_repair_kit(H)
 
+	H.job_path = src.type // save the job's typepath
+	
 /// Called when a player permanently leaves the round (via returntolobby). Handles slot reopening and respawn delays.
 /datum/job/proc/on_round_removal(mob/M)
 	if(job_reopens_slots_on_death)

@@ -180,7 +180,7 @@
 	tutorial = " You have played researcher and confidant to the Noble-Family for so long that you are a vault of knowledge, something you exploit with potent conviction. Let no man ever forget the knowledge you wield. You've read more books than any blademaster or spymaster could ever claim to."
 	outfit = /datum/outfit/job/roguetown/hand/advisor
 	category_tags = list(CTAG_HAND)
-	traits_applied = list(TRAIT_ALCHEMY_EXPERT, TRAIT_ARCYNE)
+	traits_applied = list(TRAIT_ALCHEMY_EXPERT, TRAIT_ARCYNE, TRAIT_LAWEXPERT)
 	subclass_stats = list(
 		STATKEY_INT = 4,
 		STATKEY_PER = 3,

@@ -174,6 +174,7 @@
 			if(F)
 				F.remove_pending_invite(weak_reference)
 		incoming_fellowship_invites.Cut()
+	clear_warband()
 	return ..()
 
 /mob/living/carbon/human/Stat()

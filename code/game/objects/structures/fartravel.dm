@@ -40,6 +40,7 @@
 		return
 	in_use = FALSE
 	update_icon()
+	departing_mob.clear_warband()
 	departing_mob.process_far_travel(user, src)
 	if(departing_mob.stat == DEAD)
 		departing_mob.visible_message("<span class='notice'>[user] safely sends [departing_mob] away./span>")

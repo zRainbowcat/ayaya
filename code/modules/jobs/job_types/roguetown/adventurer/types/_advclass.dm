@@ -81,6 +81,10 @@
 	var/class_tempo_faction = null
 
 	var/tempo_capable = FALSE
+	// Warband Class Variables
+	var/title							// name that exclusively appears in class selection
+	var/datum/storytellerlimit			// required storyteller influence for the class to be available
+	var/rarity							// the required number of storyteller influences before a storyteller-limited class is unlocked
 
 /datum/advclass/New()
 	if(ispath(age_mod) && !istype(age_mod))
@@ -262,6 +266,10 @@
 				var/mob/living/simple_animal/hostile/retaliate/rogue/rogue_animal = horse_mob
 				rogue_animal.assign_livestock_owner(H) // TA EDIT
 				rogue_animal.brand_starting_mount(H)
+				if(H.mind)
+					rogue_animal.faction |= list("[H.real_name]_faction")
+					if(H.mind.warband_ID != 0)
+						rogue_animal.faction |= list("warband_[H.mind.warband_ID]")
 	H.set_advsetup(FALSE)
 	H.mind?.refresh_spell_buttons()
 //======== Massive shitcode, that works at least.

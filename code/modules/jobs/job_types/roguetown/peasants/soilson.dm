@@ -195,3 +195,8 @@
 		/obj/item/seeds/beans,
 		/obj/item/seeds/beans,
 	)
+
+/datum/outfit/job/roguetown/farmer/basic/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(!visualsOnly)
+		link_treaty_faction(H)

@@ -24,7 +24,7 @@ The priests will whisper that you follow the Sun-Thief. Frown, shake your head, 
 	cmode_music = sound("sound/music/combat_noble.ogg")
 	is_quest_giver = TRUE
 
-	job_traits = list(TRAIT_SEEPRICES, TRAIT_CICERONE)
+	job_traits = list(TRAIT_SEEPRICES, TRAIT_CICERONE, TRAIT_LAWEXPERT)
 	virtue_restrictions = list(/datum/virtue/utility/skilled, /datum/virtue/utility/apprentice, /datum/virtue/utility/homesteader, /datum/virtue/utility/granary) //Commerce role, not a craftsman.
 
 	advclass_cat_rolls = list(CTAG_MERCH = 2)
@@ -100,3 +100,9 @@ The priests will whisper that you follow the Sun-Thief. Frown, shake your head, 
 		// For selling
 		/obj/item/hunting_map/white_stag = 1,
 	)
+
+
+/datum/outfit/job/roguetown/merchant/basic/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(!visualsOnly)
+		link_treaty_faction(H)

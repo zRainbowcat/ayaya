@@ -119,6 +119,57 @@
 
 	if(now_pushing)
 		return TRUE
+	
+	// players with the Formation Fighter trait can tileswap through grunts
+	if(HAS_TRAIT(src, TRAIT_FORMATIONFIGHTER) && HAS_TRAIT(M, TRAIT_FORMATIONFIGHTER))
+		if(istype(src, /mob/living/carbon/human/species/human/northern/goon) && istype(M, /mob/living/carbon/human/species/human/northern/goon))
+			return FALSE
+
+		if(istype(src, /mob/living/carbon/human) && istype(M, /mob/living/carbon/human/species/human/northern/goon))
+			var/mob/living/carbon/human/species/human/northern/goon/L = M
+			
+			if(src.fixedeye || src.tempfixeye)
+				to_chat(src, span_warning("I'm too focused to slip by!"))
+				return FALSE
+			
+			if(src.mind.warband_ID == L.warband_ID)
+				if(has_status_effect(/datum/status_effect/debuff/riposted))
+					to_chat(src, span_warning("I'm too disoriented to slip by!"))
+					return FALSE	
+				if(has_status_effect(/datum/status_effect/debuff/exposed))
+					to_chat(src, span_warning("I'm too disoriented to slip by!"))
+					return FALSE
+
+				if(!L.buckled && !buckled)
+					var/oldloc = loc
+					var/oldMloc = L.loc
+					var/now_pushing_M = L.now_pushing
+
+					now_pushing = 1
+					L.now_pushing = 1
+
+					var/M_passmob = (L.pass_flags & PASSMOB)
+					var/src_passmob = (pass_flags & PASSMOB)
+					L.pass_flags |= PASSMOB
+					pass_flags |= PASSMOB
+
+					var/move_failed = FALSE
+					if(!L.Move(oldloc) || !Move(oldMloc))
+						L.forceMove(oldMloc)
+						forceMove(oldloc)
+						move_failed = TRUE
+					
+					if(!src_passmob)
+						pass_flags &= ~PASSMOB
+					if(!M_passmob)
+						L.pass_flags &= ~PASSMOB
+
+					now_pushing = 0
+					L.now_pushing = now_pushing_M
+
+					if(!move_failed)
+						src.stamina_add(18)
+						return TRUE
 
 	var/they_can_move = TRUE
 	if(isliving(M))

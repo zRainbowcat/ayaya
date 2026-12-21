@@ -21,7 +21,7 @@
 	round_contrib_points = 3
 	cmode_music = sound("sound/music/cmode/towner/combat_retired.ogg")
 
-	job_traits = list(TRAIT_TRAINED_SMITH, TRAIT_SEEPRICES, TRAIT_SMITHING_EXPERT, TRAIT_SEWING_EXPERT, TRAIT_HOMESTEAD_EXPERT)
+	job_traits = list(TRAIT_TRAINED_SMITH, TRAIT_SEEPRICES, TRAIT_SMITHING_EXPERT, TRAIT_SEWING_EXPERT, TRAIT_HOMESTEAD_EXPERT, TRAIT_LAWEXPERT)
 	// Guildmaster get way less gate due to their role
 
 	advclass_cat_rolls = list(CTAG_GUILDSMASTER = 2)
@@ -114,3 +114,8 @@
 		"Gold-Reinforced Wrench" = /obj/item/rogueweapon/contraption/linker/mace/master,
 		"Massive Gold Wrench" = /obj/item/rogueweapon/contraption/linker/mace/big/master,
 	)
+
+/datum/outfit/job/roguetown/guildmaster/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	. = ..()
+	if(!visualsOnly)
+		link_treaty_faction(H)

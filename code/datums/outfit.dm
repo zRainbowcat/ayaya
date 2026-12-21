@@ -361,6 +361,9 @@
 				if(!isnum(number))//Default to 1
 					number = 1
 				for(var/i in 1 to number)
+					if(H.mind && H.mind.warband_ID > 0 && path == /obj/item/roguekey/mercenary)	// warband characters won't get a mercenary key
+						continue
+
 					var/obj/item/new_item = SSwardrobe.provide_type(path, H)
 					var/obj/item/item = H.get_item_by_slot(SLOT_BACK_L)
 					if(!item)
@@ -601,3 +604,19 @@
 	if(player?.prefs)
 		H.dna.species.skin_tone_wording = wording
 		force_character_origin(H, new_origin)
+
+// links a mob to an existing Default Faction found in SSwarbands.territory_factions
+/datum/outfit/proc/link_treaty_faction(mob/living/carbon/human/H)
+	if(!H || !H.mind)
+		return
+	
+	if(!H.mind.associated_factions)
+		H.mind.associated_factions = list()
+	
+	if(H.job_path && (H.job_path in SSwarbands.job_to_faction_cache))
+		var/datum/territory_faction/faction = SSwarbands.job_to_faction_cache[H.job_path]
+		H.mind.associated_factions |= faction
+	
+	if(H.real_name && (H.real_name in SSwarbands.name_to_faction_cache))
+		var/datum/territory_faction/faction = SSwarbands.name_to_faction_cache[H.real_name]
+		H.mind.associated_factions |= faction

@@ -35,6 +35,8 @@
 	last_logout_time = 0
 	cancel_disconnected_admin_alert()
 
+	if(mind.warbandsetup)
+		mind.warband_manager.create_HUD_instance(mind.current)
 	set_ssd_indicator(FALSE)
 
 /mob/living/proc/login_fade()
